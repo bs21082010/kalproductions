@@ -1,0 +1,1 @@
+const {db}=require("./_lib");module.exports=async(req,res)=>{try{await db().from("studio_projects").select("id").limit(1);res.json({ok:true,database:"online",worker:process.env.WORKER_URL?"configured":"local/background-worker-required",time:new Date().toISOString()})}catch(e){res.status(500).json({ok:false,error:e.message})}};

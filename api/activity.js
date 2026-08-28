@@ -1,0 +1,1 @@
+const {db}=require("./_lib");module.exports=async(req,res)=>{try{const {data,error}=await db().from("studio_activity").select("*").order("created_at",{ascending:false}).limit(500);if(error)throw error;res.json(data||[])}catch(e){res.status(500).json({error:e.message})}};

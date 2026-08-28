@@ -1,0 +1,18 @@
+{
+  "name": "ai-movie-studio-v4",
+  "version": "4.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "worker": "node worker/index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "@supabase/supabase-js": "^2.57.0",
+    "dotenv": "^17.2.2",
+    "helmet": "^8.1.0",
+    "cookie-parser": "^1.4.7",
+    "openai": "^5.19.1"
+  }
+}

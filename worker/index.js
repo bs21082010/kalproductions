@@ -1,0 +1,6 @@
+// Durable worker skeleton. Run separately from Vercel serverless functions.
+// It claims queued jobs from Supabase and dispatches to provider adapters.
+// Add a queue/cron runner for production. Provider adapters intentionally fail loudly
+// until their current official API implementation is configured.
+require("dotenv").config();const {db}=require("../api/_lib");
+async function tick(){const s=db();const {data}=await s.from("studio_jobs").select("*").eq("status","queued").order("created_at").limit(1);if(!data?.length)return;const j=data[0];await s.from("studio_jobs").update({status:"running",attempts:j.attempts+1,updated_at:new Date().toISOString()}).eq("id",j.id);try{throw new Error(`Provider adapter not implemented for stage: ${j.agent}`)}catch(e){await s.from("studio_jobs").update({status:"failed",error:e.message,updated_at:new Date().toISOString()}).eq("id",j.id);await s.from("studio_activity").insert({level:"error",message:e.message,project_id:j.project_id})}}setInterval(tick,3000);tick();
